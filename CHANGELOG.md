@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.3.2] - 2026-12-13
+
+### Security
+
+- `mint` (`~> 1.12`) and `hpax` (`>= 1.1.1`) are now declared as direct
+  requirements, so applications can no longer resolve versions with known
+  advisories. Both arrive through `req` -> `finch`, and the firmware
+  downloads made by this package go through them over HTTPS.
+  - `mint` 1.12.0 fixes six advisories, including EEF-CVE-2026-144982
+    (CRITICAL: a `partial_chain` handler could skip the TLS hostname
+    check) and EEF-CVE-2026-140329 (HIGH), plus EEF-CVE-2026-134902,
+    -144881, -143856 and -142018.
+  - `hpax` 1.1.1 fixes EEF-CVE-2026-129527, -139970 and -144493.
+- The development lockfile also pins `plug` 1.20.6 (test-only here, never
+  shipped), which fixes EEF-CVE-2026-120287.
+
+### Changed
+
+- Dependency locks refreshed within existing requirements, including the
+  dev/test tool `argus_beam` 0.28.0. No API or behaviour changes.
+
 ## [0.3.1] - 2026-11-03
 
 ### Security
