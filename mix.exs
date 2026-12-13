@@ -1,7 +1,7 @@
 defmodule NervesGithubUpdater.MixProject do
   use Mix.Project
 
-  @version "0.3.1"
+  @version "0.3.2"
   @source_url "https://github.com/bbangert/nerves_github_updater"
 
   def project do
@@ -32,6 +32,11 @@ defmodule NervesGithubUpdater.MixProject do
   defp deps do
     [
       {:req, "~> 0.5"},
+      # Security floors for transitive deps of req -> finch. Not called
+      # directly; listed only so resolving this package can't pick a mint
+      # or hpax with known advisories (see CHANGELOG 0.3.2).
+      {:mint, "~> 1.12"},
+      {:hpax, "~> 1.1 and >= 1.1.1"},
       # Optional: the Updater only broadcasts through it when both
       # :pubsub opts are set AND the dep is present (Code.ensure_loaded?
       # guard) — hosts without Phoenix.PubSub still compile and run fine.
