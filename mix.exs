@@ -35,7 +35,7 @@ defmodule NervesGithubUpdater.MixProject do
       # Security floors for transitive deps of req -> finch. Not called
       # directly; listed only so resolving this package can't pick a mint
       # or hpax with known advisories (see CHANGELOG 0.3.2).
-      {:mint, "~> 1.12"},
+      {:mint, "~> 1.12 and >= 1.12.2"},
       {:hpax, "~> 1.1 and >= 1.1.1"},
       # Optional: the Updater only broadcasts through it when both
       # :pubsub opts are set AND the dep is present (Code.ensure_loaded?
